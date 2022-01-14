@@ -20,4 +20,4 @@ The aim is to provide a cluster-based server compatible with EVE Online Aprocryp
 
 **The EVESharp team isn't responsible for the usage given to this software, it is provided AS IS without any kind of warranty, for more information please read [the license](LICENSE)**
 
-For more information on how to use this project, setup, etc please look at our documentation [here](Getting-Started.md)
+For more information on how to use this project, setup, etc please look at our documentation [here](Getting-Started)

@@ -19,4 +19,4 @@ The server makes use of a MariaDB database, this requires specific software to b
 
 It's important to have these files accessible as they will be required on the project's setup and configuration.
 
-To perform the actual setup [go to the next step](Setup.md).
+To perform the actual setup [go to the next step](Setup).
