@@ -1,4 +1,4 @@
-<img src="assets/EVESharp.png" height="200px">
+<img src="assets/EVESharp.png">
 
 ## Main
 1. [Home](https://github.com/Almamu/EVESharp/wiki)
