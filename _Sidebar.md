@@ -1,4 +1,5 @@
-# EVESharp
+<img src="assets/EVESharp.png" height="200px">
+
 ## Main
 1. [Home](https://github.com/Almamu/EVESharp/wiki)
 2. [Getting started](Getting-Started)
