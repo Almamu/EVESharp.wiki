@@ -41,9 +41,9 @@ The ideal server architecture is:
  - One or more **Node**, not accessible through the public network, ideally these would be on separate machines, but can be run alongside **Proxy** if the load is low enough, it will comunicate with the clients through **Proxy** 
 
 ### Configuring the **Proxy**
-[For information on all the configuration options of Proxy click here](Proxy/Configuration)
+[For information on all the configuration options of Proxy click here](Proxy-Configuration)
 
-The minimal configuration file for the Proxy must have information of the database where the game's data is stored and where to store the logs of the server (this last part is not a must, but will be a good way of debugging and reporting issues to the project). The options should be self-explanatory enough, but there is documentation on all of them [here](Proxy/Configuration). This file has to be named ```configuration.conf``` and be alongside the Proxy executable.
+The minimal configuration file for the Proxy must have information of the database where the game's data is stored and where to store the logs of the server (this last part is not a must, but will be a good way of debugging and reporting issues to the project). The options should be self-explanatory enough, but there is documentation on all of them [here](Proxy-Configuration). This file has to be named ```configuration.conf``` and be alongside the Proxy executable.
 ```
 [database]
 username=evesharp
@@ -56,12 +56,12 @@ directory=logs
 logfile=Proxy.log
 ```
 
-**If you want to enable automatic account registration check the [configuration options](Proxy/Configuration).**
+**If you want to enable automatic account registration check the [configuration options](Proxy-Configuration).**
 
 ### Configuring the **Node**
-[For information on all the configuration options of Node click here](Node/Configuration)
+[For information on all the configuration options of Node click here](Node-Configuration)
 
-The nodes require some more configuration in order to properly work. This is the minimal configuration file for it. Most of the options should be self-explanatory enough, but there is documentation on all of them [here](Node/Configuration). This file has to be named ```configuration.conf``` and be alongside the Node executable.
+The nodes require some more configuration in order to properly work. This is the minimal configuration file for it. Most of the options should be self-explanatory enough, but there is documentation on all of them [here](Node-Configuration). This file has to be named ```configuration.conf``` and be alongside the Node executable.
 ```
 [database]
 username=evesharp
@@ -150,6 +150,6 @@ Save the file. Now the client is completely setup and you should be able to conn
 
 ![Apocrypha Login](Images/evescreen.png)
 
-If you have the [auto account option](Proxy/Configuration) enabled in your Proxy, you now will be able to create an account with a simple login try on the client.
+If you have the [auto account option](Proxy-Configuration) enabled in your Proxy, you now will be able to create an account with a simple login try on the client.
 
 From here on the game should progress as normal as long as the features you're using are supported. As It stands right now, only the station view works.
