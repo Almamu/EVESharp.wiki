@@ -17,7 +17,7 @@
 
 ## Developers
 1. [Extra tools](Developers)
-  1. [Decompiling EVE Online Source Code](Developers#decompiling-eve-online-source-code)
-  2. [Recommended roles for Developer Accounts](Developers#recomended-roles-for-developer-accounts)
-  3. [Debugging Network Traffic](Developers#debugging-network-traffic)
+    1. [Decompiling EVE Online Source Code](Developers#decompiling-eve-online-source-code)
+    2. [Recommended roles for Developer Accounts](Developers#recomended-roles-for-developer-accounts)
+    3. [Debugging Network Traffic](Developers#debugging-network-traffic)
 2. [LICENSE](LICENSE)
