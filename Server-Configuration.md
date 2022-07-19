@@ -1,21 +1,7 @@
-# Configuration options for Node
-The configuration file for Node has to be named "configuration.conf" and must always be stored in the same directory as the Node.
+# Server configuration
+The configuration file has to be named ```configuration.conf``` and must always be stored in the same directory as the Node.
 
 This file follows the commonly-used ini format which separates the configuration in named sections and keys. [For more information on the .ini format click here](https://en.wikipedia.org/wiki/INI_file)
-
-## proxy
-Configuration of the proxy server to connect the node to. This should point to the Proxy running.
-
-```
-[proxy]
-hostname=localhost
-port=26000
-```
-
-### hostname
-The host where the Proxy is running
-### port
-The port to connect to, 26000 by default
 
 ## database
 Configuration of the database connection. This section is required for the server to startup.
@@ -43,16 +29,12 @@ Indicates the log channels that should be enabled regardless of the supression s
 
 ```
 [logging]
-force=NetworkDebug,Client
+force=NetworkDebug
 ```
 
 #### Suppressed by default
 ##### NetworkDebug
 Prints the full package data input/output on the node.
-##### CallDebug
-Prints the payloads to any of the method calls
-##### ResultDebug
-Prints the answers to any of the method calls
 
 ## logfile
 Configuration for the file log output. If this section is not present there will be no log file created for the session.
@@ -71,6 +53,8 @@ The name of the log file to write the loggin information to.
 
 ## loglite
 LogLite is an official CCP tool that allows external logging. The protocol is implemented to allow for an easier log inspection and can be run on any machine as long as the server is configured properly to connect to it. This section contains the server information the log should be sent to.
+
+**IMPORTANT**: This feature is disabled for now but will come back in the future
 
 ```
 [loglite]
@@ -107,3 +91,28 @@ balance=50000
 
 ### balance
 The default balance a character will have when created. This only applies to new characters. If not specified the default value will be 50000
+
+## machonet
+This section controls what role the server will fulfill
+
+```
+[machonet]
+mode=single
+port=26000
+```
+
+### mode
+What mode the server should be running, there's three different values:
+
+ - **single**: Single instance mode, everything runs off the same server
+ - **node**: Node mode
+ - **proxy**: Proxy mode
+
+ ## cluster
+ ### url
+ While running in node or proxy mode, the server needs to communicate with the orchestrator, which will keep track of the current cluster status, with this setting you can specify the URL where the Orchestrator is listening for requests
+
+ ```
+ [cluster]
+ url=http://localhost:5085
+ ```
