@@ -12,8 +12,7 @@
 4. [Setup](Setup)
 
 ## Configuration
-1. [Node](Node-Configuration)
-2. [Proxy](Proxy-Configuration)
+1. [Server configuration](Server-Configuration)
 
 ## Developers
 1. [Extra tools](Developers)
