@@ -72,6 +72,8 @@ This section controls various authentication details.
 
 ```
 [authentication]
+autoaccount=yes
+role=ROLE_PLAYER, ROLE_LOGIN, ROLE_ADMIN, ROLE_QA, ROLE_SPAWN, ROLE_GML, ROLE_GDL, ROLE_GDH, ROLE_HOSTING, ROLE_PROGRAMMER
 loginMessageType=MESSAGE
 loginMessage=Welcome to EVESharp, the EVE Online server emulator written in C#
 ```
@@ -80,6 +82,15 @@ loginMessage=Welcome to EVESharp, the EVE Online server emulator written in C#
 Indicates whether the user will receive a message or not upon login. Possible values are: ```MESSAGE``` and ```NONE```
 ### loginMessage
 Indicates the message to be displayed to the user when logged in. The value can be any kind of HTML or plaintext text, but be wary, no new lines are supported
+### autoaccount
+Enables/disabled the autoaccount functionality. Valid values are: ```yes```, ```true```, ```1```. Disabled by default
+### role
+The role to use for the accounts created automatically, depending on your setup you might want different roles here. For a development machine these should be okay:
+```
+ROLE_PLAYER, ROLE_LOGIN, ROLE_ADMIN, ROLE_QA, ROLE_SPAWN, ROLE_GML, ROLE_GDL, ROLE_GDH, ROLE_HOSTING, ROLE_PROGRAMMER
+```
+
+You can check all the available roles [here](https://github.com/Almamu/EVESharp/blob/main/Server/EVESharp.EVE/Data/Account/Roles.cs)
 
 ## character
 This section controls various details of the character creation process.
