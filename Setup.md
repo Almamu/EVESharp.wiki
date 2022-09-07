@@ -73,33 +73,54 @@ Due to the way EVESharp is architected, both the proxy node and game node/SOL no
 The only thing required for the orchestrator is the database configuration to connect to the database. The settings for it exist in appsettings.json, which is generated when compiled:
 ```
 {
-  "Logging": {
-    "LogLevel": {
+  "Serilog": {
+    "MinimumLevel": {
       "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
+      "Override": {
+        "Microsoft.AspNetCore": "Warning"
+      }
+    },
+    "Using": ["Serilog.Sinks.Console"],
+    "WriteTo": [
+      {
+        "Name": "Console",
+        "Args": {
+          "formatter": {
+            "type": "Serilog.Templates.ExpressionTemplate, Serilog.Expressions",
+            "template":"{UtcDateTime(@t):yyyy-MM-dd HH:mm:ss} {@l:u1} {Coalesce(Coalesce(Name, Substring(SourceContext, LastIndexOf(SourceContext, '.') + 1)), 'Program')}: {@m:lj}\n{@x}" 
+          }
+        }
+      }
+    ]
   },
   "Cluster": {
     "ResetOnStartup": true,
     "TimedEventsInterval": 5
   },
   "AllowedHosts": "*",
-  "ConnectionStrings": {
-    "DefaultConnection": "server=127.0.0.1;database=evedb;uid=evesharp;pwd=passwordhere"
+  "Database": {
+    "hostname": "localhost",
+    "username": "root",
+    "password": "",
+    "database": "evedb",
+    "port": 3306
   }
 }
 ```
 
-Change the details under "DefaultConnection" to the database settings for your environment.
+Change the details under "Database" to the database settings for your environment. For more information please check the [Orchestrator configuration page](Orchestrator-Configuration)
 
 Once the settings are applied just run the EVESharp.Orchestrator.exe binary. It's output should be similar to this:
 ```
-info: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://localhost:5000
-info: Microsoft.Hosting.Lifetime[0]
-      Application started. Press Ctrl+C to shut down.
-info: Microsoft.Hosting.Lifetime[0]
-      Hosting environment: Production
+2022-09-07 03:01:49 W Program: Unknown encoding utf8mb4 for column type on table cluaddresses, defaulting to utf8
+2022-09-07 03:01:49 W Program: Unknown encoding utf8mb4 for column ip on table cluster, defaulting to utf8
+2022-09-07 03:01:49 W Program: Unknown encoding utf8mb4 for column address on table cluster, defaulting to utf8
+2022-09-07 03:01:49 I Program: Database connection initialized successfully
+2022-09-07 03:01:49 I ClusterRepository: Cleaning up cluster information
+2022-09-07 03:01:50 I Lifetime: Now listening on: http://localhost:5085
+2022-09-07 03:01:50 I Lifetime: Application started. Press Ctrl+C to shut down.
+2022-09-07 03:01:50 I Lifetime: Hosting environment: Development
+2022-09-07 03:01:50 I Lifetime: Content root path: C:\development\EVESharp\Server\EVESharp.Orchestrator\
 ```
 
 The most important line is ```Now listening on: http://localhost:5000```. This indicates our cluster URL and where we have to connect our server instances. Depending on your environment this might need to be changed. Please refer to Microsoft's documentation on how to do it: https://docs.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/endpoints?view=aspnetcore-6.0

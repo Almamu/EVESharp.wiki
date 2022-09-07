@@ -13,6 +13,7 @@
 
 ## Configuration
 1. [Server configuration](Server-Configuration)
+2. [Orchestrator configuration](Orchestrator-Configuration)
 
 ## Developers
 1. [Extra tools](Developers)
