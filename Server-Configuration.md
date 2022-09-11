@@ -54,8 +54,6 @@ The name of the log file to write the loggin information to.
 ## loglite
 LogLite is an official CCP tool that allows external logging. The protocol is implemented to allow for an easier log inspection and can be run on any machine as long as the server is configured properly to connect to it. This section contains the server information the log should be sent to.
 
-**IMPORTANT**: This feature is disabled for now but will come back in the future
-
 ```
 [loglite]
 hostname=localhost
