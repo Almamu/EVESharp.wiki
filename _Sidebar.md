@@ -10,6 +10,7 @@
     4. [BluePatcher](Pre-requirements#bluepatcher)
     5. [Database server installation](Pre-requirements#database-server-installation)
 4. [Setup](Setup)
+5. [Extra services](Extra-services)
 
 ## Configuration
 1. [Server configuration](Server-Configuration)
