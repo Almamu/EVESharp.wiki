@@ -1,6 +1,8 @@
 # Clone this repository
 Of course you'll need a local copy of the emulator's code to be able to run it. Downloading a ZIP of the repository won't be enough as there's submodules required for the emulator to work. Use your favourite GIT client and checkout the repository + all the submodules under the Server folder.
 
+(*Note: as of 2022-10-19 you currently will need to use SSH to clone from git in order to properly get the submodules donwloaded succesfully; by running e.g.  `git clone --recursive git@github.com:Almamu/EVESharp.git` also You will need to generate local ssh keys and add them to your github settings for this to work.* )
+
 # Static data dump database files
 Thankfully CCP provides official database dumps of their static data. This data has proven to be very useful for the emulator's development. Each release corresponds with different patch versions. The last compatible release with EVESharp can be downloaded from [here](https://files.evesharp.dev/apoc/apo15-mysql5-v1.sql.bz2)
 
